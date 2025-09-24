@@ -1,0 +1,180 @@
+PZ2
+Ime projekta: Simulator infrastrukturnog sistema
+Opis projekta: WPF MVVM aplikacija koja predstavlja servis (NetworkService)
+za monitoring izmerenih vrednosti nad entitetima u sistemu. Merenja se
+dobijaju od već implementirane aplikacije MeteringSimulator.
+NetworkService omogućava svom korisniku tabelarni prikaz entiteta u
+sistemu, njihov raspored na Drag&Drop mreži, kao i prikaz podataka pomoću
+grafikona. MeteringSimulator će u nasumičnim vremenskim trenucima slati
+podatke ka NetworkService aplikaciji uz indikaciju za koji entitet se prosleđuje
+dati podatak.
+
+Ko može da koristi program?
+CG3 - Korisnici mobilnih telefona
+- Oslanjaju se na “pointerski” uređaj, a za unos teksta treba implementirati
+“virtuelnu” tastaturu (pojavljuje se na ekranu i pomoću miša se pritiskaju dugmad
+
+PZ2
+
+1
+
+na njoj- ne može biti virtuelna tastatura koja je deo operativnog sistema i ne može
+se koristiti NuGet paket). Kretanje kroz aplikaciju se obavlja pomoću menija, a sve
+vreme tokom korišćenja aplikacije korisnici imaju dostupno “Home” dugme da se
+vrate na početni View aplikacije, kao i dugme koje omogućava poništavanje
+poslednje obavljene akcije- Undo (omogućava takođe i povratak na prethodni
+prikaz). Funkcionalnost Undo treba da bude implementirana tako da je moguće
+pojedinačno poništavati jednu po jednu akciju prolazeći kroz istoriju svih izvršenih
+akcija. Aplikacija će se ponašati
+kao emulator za mobilni telefon, te će dimenzije prozora odgovarati dimenzijama
+ekrana mobilnog uređaja (u obliku uspravnog pravougaonika - portrait mode).
+
+Feature list (Zahtevi):
+Svaki put kada pristigne nova vrednost merenja, potrebno ju je upisati u
+Log datoteku (.txt) na disku sistema. Upisuje se vremenski trenutak kada je
+stiglo merenje, kao i vrednost koja je pristigla, uz referencu za koji objekat
+je pristiglo dato merenje.
+Network Entities View: Potrebno je omogućiti dodavanje i brisanje entiteta
+za monitoring i potrebno je osnovne podatke o njima čuvati u vidu tabele
+(novodobijena brojevna vrednost merenja se prikazuje u jednoj od kolona
+tabele).
+Prilikom dodavanja, potrebno je dodeliti vrednosti svim svojstvima
+entiteta. Uz prikaz tabele treba da postoji forma za dodavanje novog
+entiteta u skladu sa njegovim atributima (navedeno kasnije u tekstu).
+Za brisanje objekta potrebno je uz tabelu na interfejsu dodati dugme,
+klikom na koje će se ukloniti entitet koji je označen u tabeli.
+Korisnik mora imati mogućnost da pretražuje ili filtrira prikaz u tabeli:
+Filter (P2) se realizuje preko ComboBox-a, u kojem su izlistani tipovi i
+tri RadioButton-a koji daju opcije „<“, “>” ili “=” uz TextBox u koji se
+unosi broj, pa je rezultat filter funkcionalnosti ili samo izlistavanje
+entiteta izabranog tipa, ili objekata čiji je ID veći ili manji od unete
+vrednosti zavisno od označenog RadioButton-a ili kombinacija obe
+
+PZ2
+
+2
+
+opcije (mogućnost prikaza objekata koji su i odgovarajućeg tipa i čiji ID
+zadovoljava uneti uslov).
+
+Za svaki od primenjenih filtera/pretraga mora da postoji mogućnost da
+se prikaz rezultata vrati na prikaz svih elemenata (poništavanje
+filtera/pretrage).
+Nakon dodavanja ili brisanja objekata, simulatorska aplikacija mora da
+se restartuje (realizovati automatski) i ona će tada sama da prikupi
+podatke koliko ukupno postoji objekata u (NetworkService) aplikaciji,
+za koje treba da daje podatke o stanju.
+Network Display View: Sadrži prostor gde će se nalaziti vizuelni prikazi
+entiteta i “simulirati” njihovo mesto u sistemu/mreži (minimum 12 canvas
+kontrola). Raspored entiteta nije bitan i njega određuje korisnik tako što
+pomera njihove prikaze (slike) Drag&Drop tehnikom.
+Obavezno je da uz prikaz slike u okviru canvas-a pišu i podaci o
+entitetu koji je prevučen na taj canvas (ID, poslednja izmerena
+vrednost).
+Ako simulirana novoizmerena vrednost za dati entitet bude ispod ili
+iznad zadate granice potrebno je omogućiti upadljivu vizuelnu izmenu
+prikaza, koja može biti u vidu notifikacije, promene boje, ili promene
+statusne slike. Autoru ostaje da odluči kako će izgledati vizuelne
+predstave, simboli normalnog stanja i stanja opasnosti.
+Drag&Drop akcija će funkcionisati tako što su pored mreže sa poljima
+za prevlačenje, u okviru TreeView kontrole, grupisani po tipu, izlistani
+svi entiteti koji kada se prevuku na Drag&Drop mrežu više nisu izlistani
+u TreeView kontroli dok se ne uklone sa Drag&Drop mreže čime se
+vraćaju u TreeView.
+Takođe, moguće je prevlačiti entitete koji su već smešteni na
+Drag&Drop mreži u neko drugo slobodno polje na njoj.
+Pored svega ovoga, treba omogućiti da se entiteti mogu povezivati
+linijama (na autoru ostaje da smisli način kako će se iscrtati linija), koje
+će morati da se pomeraju pri pomeranju entiteta na Drag&Drop mreži,
+
+PZ2
+
+3
+
+sa ciljem da se predstavi veza između njih. Takođe, ako se entitet
+obriše iz liste svih entiteta biće uklonjen sa prikaza zajedno sa svim
+linijama sa kojima je povezan. Slično, ako se entitet ukloni sa
+Drag&Drop mreže i vrati u TreeView, sve linije sa kojima je povezan se
+uklanjaju.
+Sprečiti iscrtavanje više linija između istih entiteta.
+Čuvati kompletan sadržaj ovog View-a, tako da se prilikom navigacije
+on ne gubi.
+Measurement Graph View: Na osnovu podataka zapisanih u Log datoteci,
+treba prikazati istoriju promena stanja pomoću grafikona. Grafikoni će se
+konstantno menjati (u “realnom vremenu”, bez potrebe da korisnik ručno
+osveži prikaz), jer se konstantno dobijaju nove informacije. Grafikon
+prikazuje poslednjih pet primljenih vrednosti za izabrani objekat. Potrebno
+je omogućiti pomoću ComboBox-a biranje entiteta za koji se iscrtava
+grafikon (istorija merenja). Prilikom iscrtavanja grafikona, izabrati boje koje
+će se koristiti za prikaz validnih i nevalidnih (ispod ili iznad zadate granice)
+izmerenih vrednosti i adekvatno ih upotrebiti. Grafikoni se programski
+crtaju, bez upotrebe gotovih Chart kontrola.
+Grafikoni se realizuju na sledeći način:
+G2- Graf u vidu barova prema vremenu- Graf se iscrtava kao
+pravougaonici koji rastu u visinu koja odgovara izmerenim
+vrednostima. Obe ose grafikona trebaju biti označene.
+
+Način modelovanja entiteta:
+T7 - Temperatura reaktora - entiteti se modeluju kao oprema za merenje
+temperature sa atributima ID, naziv i tip (može biti RTD i TermoSprega).
+Kada je u pitanju vrednost koja se meri, ona treba da bude između 250 i
+350 stepeni Celzijusa. Sve osim toga predstavlja nevalidnu vrednost.
+
+Napomene:
+
+PZ2
+
+4
+
+Aplikacija treba da bude implementirana u skladu sa MVVM obrascem i da
+sadrži mehanizme DataBinding-a.
+Moraju postojati prečice za navigaciju kroz prikaze aplikacije, a ako
+postoje Expander ili slične kontrole čiji sadržaj može biti sakriven, za
+prikaz njihovog sadržaja treba da se implementira prečica.
+Svaka ciljna grupa koja ima kao traženu funkcionalnost Undo, će je
+implementirati kao poništavanje efekta poslednje realizovane komande.
+Estetika (raspored, poravnanja, konzistentnost) i prilagođenost temi (palete
+boja, slike, fontovi, ikonice, animacije itd.) se takođe boduju. Svi prikazi
+aplikacije moraju biti konzistentni i prilagođeni temi. Potrebno je da budu
+zastupljeni svi navedeni aspekti (palete boja, ikonice, fontovi) dizajna
+korisničkog interfejsa aplikacije.
+Na svim prikazima gde se unosi bilo koja vrednost mora postojati validacija
+svih polja i izbora. Validacija mora biti implementirana za svako polje
+pojedinačno (poruka o grešci se ispisuje ispod konkretnog polja).
+Validacione poruke ne mogu biti prikazivane kroz MessageBox, moraju biti
+smislene i prilagođene svakom polju pojedinačno. Upotreba poruke “Polja
+nisu ispravno popunjena” nije adekvatna za različite tipove grešaka.
+Prilikom brisanja objekta, zatražiti od korisnika potvrdu akcije.
+Za svaku uspešno kompletiranu akciju (dodavanje, brisanje) korisniku
+prikazati povratnu informaciju (može biti MessageBox ili Toast notifikacija).
+Ako se u izradi projekta izabere MessageBox, on se mora konzistentno
+koristiti, uz navođenje svih parametra (sadržaj, naslov, ponuđena dugmad i
+ikonica).
+Davati korisniku aplikacije povratne informacije u vidu promena kursora
+miša i prikazivanja Tooltip-ova sa adekvatnim sadržajem.
+Prilikom pisanja koda, poštovati C# konvencije za imenovanje, i pisati što
+„čistiji“ kod (nazivi kontrola, promenljivih, funkcija, klasa itd). Jezik na
+kome se piše kod mora biti konzistentan kroz čitavu aplikaciju (poželjno
+engleski). Jezik korisničkog interfejsa takođe mora biti konzistentan kroz
+čitavu aplikaciju.
+
+PZ2
+
+5
+
+Na odbranu je potrebno doneti projekat sa minimum tri već kreirana
+entiteta popunjena validnim podacima koji su prilagođeni temi (relevantni
+za temu), kao i slikama prilagođenim temi.
+Neophodno je znati do najsitnijih detalja šta i kako svaka linija koda u
+rešenju radi i čemu služi. Za neadekvatna objašnjenja, nepoznavanje i
+nerazumevanje sopstvenog koda će se gubiti bodovi. Isto važi i za
+prepisivanje i plagijarizam.
+Konkurencija/Inspiracije: Različiti SCADA softveri
+Wireframe:Potrebno je napraviti low-fidelity prototip rešenja u skladu sa
+dobijenom kombinacijom zadatka, slično primeru iz 4. nedelje vežbi
+
+PZ2
+
+6
+
+
