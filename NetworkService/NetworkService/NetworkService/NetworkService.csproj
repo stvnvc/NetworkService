@@ -164,8 +164,5 @@
     <Resource Include="Resources\RTD.jpg" />
     <Resource Include="Resources\TermoSprega.jpg" />
   </ItemGroup>
-  <ItemGroup>
-    <Resource Include="txt\pz2.txt" />
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
